@@ -37,7 +37,8 @@ Each token is replaced by a value and its unit. The short tokens use
 abbreviated unit names and the long tokens use full names. A token whose value
 is zero is replaced by an empty string unless
 .B Show units whose value is zero
-is enabled in the settings dialog. The sign of a negative difference is shown
-once at the beginning of the text.
+is enabled in the settings dialog. If the resulting text is empty,
+\fB0 seconds\fR is displayed. The sign of a negative difference is shown once at
+the beginning of the text.
 .SH SEE ALSO
 .BR timediff-cli (1)
