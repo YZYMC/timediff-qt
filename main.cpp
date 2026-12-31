@@ -10,10 +10,19 @@ You should have received a copy of the GNU General Public License along with thi
 #include "mainwindow.h"
 
 #include <QApplication>
+#include <QCoreApplication>
 
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
+
+    QCoreApplication::setOrganizationName(QStringLiteral("YZYMC"));
+    QCoreApplication::setApplicationName(QStringLiteral("timediff-qt"));
+#ifdef TIMEDIFF_QT_VERSION
+    QCoreApplication::setApplicationVersion(
+        QString::fromLatin1(TIMEDIFF_QT_VERSION));
+#endif
+
     MainWindow w;
     w.show();
     return a.exec();

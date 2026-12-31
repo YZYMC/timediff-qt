@@ -6,34 +6,115 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
-    <height>300</height>
+    <width>520</width>
+    <height>460</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Settings - TimeDiff</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
+    <widget class="QLabel" name="labelTime1">
+     <property name="text">
+      <string>Time 1 (RFC 3339)</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QLineEdit" name="Time1Edit">
      <property name="placeholderText">
-      <string>Time1: YYYYMMDDhhmmss</string>
+      <string>2025-01-01T00:00:00Z</string>
+     </property>
+     <property name="toolTip">
+      <string>RFC 3339 timestamp, e.g. 2025-01-01T00:00:00Z or 2025-01-01T00:00:00+08:00</string>
      </property>
     </widget>
    </item>
    <item>
     <widget class="QCheckBox" name="checkBoxUseTime2">
      <property name="text">
-      <string>Use custom Time2</string>
+      <string>Use custom Time 2</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="labelTime2">
+     <property name="text">
+      <string>Time 2 (RFC 3339)</string>
      </property>
     </widget>
    </item>
    <item>
     <widget class="QLineEdit" name="Time2Edit">
      <property name="placeholderText">
-      <string>Time2: YYYYMMDDhhmmss</string>
+      <string>2025-01-01T08:00:00+08:00</string>
+     </property>
+     <property name="toolTip">
+      <string>RFC 3339 timestamp, e.g. 2025-01-01T00:00:00Z or 2025-01-01T00:00:00+08:00</string>
      </property>
     </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="labelFormat">
+     <property name="text">
+      <string>Display format</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="formatEdit">
+     <property name="text">
+      <string>{y} {mo} {d} {h} {mi} {s}</string>
+     </property>
+     <property name="toolTip">
+      <string>Format string using the tokens described below</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="formatHint">
+     <property name="text">
+      <string>Tokens: {y}/{years}, {mo}/{months}, {d}/{days}, {h}/{hours}, {mi}/{minutes}, {s}/{seconds}. Short tokens use abbreviations. Each token expands to "value unit"; zero-valued tokens are omitted unless the box below is checked.</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="checkBoxShowZero">
+     <property name="text">
+      <string>Show units whose value is zero</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="fontLayout">
+     <item>
+      <widget class="QLabel" name="labelFontSize">
+       <property name="text">
+        <string>Maximum font size (points)</string>
+       </property>
+       <property name="toolTip">
+        <string>The text is automatically scaled down to fit the window. This is the maximum size it can use.</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSpinBox" name="fontSizeSpin">
+       <property name="minimum">
+        <number>6</number>
+       </property>
+       <property name="maximum">
+        <number>300</number>
+       </property>
+       <property name="value">
+        <number>72</number>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </item>
    <item>
     <widget class="QDialogButtonBox" name="buttonBox">

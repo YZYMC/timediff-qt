@@ -1,15 +1,43 @@
-.TH TIMEDIFF-QT 1 "2026-12-31" "timediff-qt 1.0.1" "User Commands"
+.TH TIMEDIFF-QT 1 "2026-12-31" "timediff-qt 1.1.0" "User Commands"
 .SH NAME
 timediff-qt \- Qt GUI for calculating time differences
 .SH SYNOPSIS
 .B timediff-qt
 .SH DESCRIPTION
 .B timediff-qt
-is a Qt application for computing the difference between UTC timestamps
-using the timediff library.
+is a Qt application for computing the difference between RFC 3339
+timestamps using the timediff library. Both timestamps are converted to UTC
+before the calculation. The first timestamp defaults to the current UTC time.
 .PP
-The first timestamp defaults to the current UTC time. Both timestamps can be
-changed in the settings dialog; if the second timestamp is not enabled, the
-current UTC time is used for it.
+The settings dialog allows changing the timestamps, the display format and
+the maximum font size. The display font is automatically scaled down to fit
+the window.
+.SH DISPLAY FORMAT
+The display format is a string containing the following tokens:
+.TP
+.B {y}, {years}
+Years.
+.TP
+.B {mo}, {months}
+Months.
+.TP
+.B {d}, {days}
+Days.
+.TP
+.B {h}, {hours}
+Hours.
+.TP
+.B {mi}, {minutes}
+Minutes.
+.TP
+.B {s}, {seconds}
+Seconds.
+.PP
+Each token is replaced by a value and its unit. The short tokens use
+abbreviated unit names and the long tokens use full names. A token whose value
+is zero is replaced by an empty string unless
+.B Show units whose value is zero
+is enabled in the settings dialog. The sign of a negative difference is shown
+once at the beginning of the text.
 .SH SEE ALSO
 .BR timediff-cli (1)
