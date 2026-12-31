@@ -1,0 +1,19 @@
+Source: timediff-qt
+Section: utils
+Priority: optional
+Maintainer: ZiYuan Yang <yzymc@yzynetwork.org>
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               libtimediff-dev (>= 1.0.0),
+               qt6-base-dev | qtbase5-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/YZYMC/timediff-qt
+
+Package: timediff-qt
+Architecture: any
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: Qt GUI for calculating time differences
+ A small Qt application for calculating the difference between UTC
+ timestamps with the timediff library.

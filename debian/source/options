@@ -1,0 +1,15 @@
+# Apply dpkg-source's default exclusions (VCS directories, backup files, ...).
+tar-ignore
+# Keep local build trees out of the native source tarball.
+tar-ignore = build
+tar-ignore = obj-*
+tar-ignore = CMakeLists.txt.user
+tar-ignore = *.user
+# Exclude debhelper build artifacts left behind by earlier builds.
+tar-ignore = debian/.debhelper
+tar-ignore = debian/debhelper-build-stamp
+tar-ignore = debian/*.debhelper
+tar-ignore = debian/*.debhelper.log
+tar-ignore = debian/*.substvars
+tar-ignore = debian/tmp
+tar-ignore = debian/timediff-qt
